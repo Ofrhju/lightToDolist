@@ -1,0 +1,7 @@
+services:
+  todo-app:
+    build: .
+    container_name: light-todolist
+    ports:
+      - "80:80"
+    restart: unless-stopped
