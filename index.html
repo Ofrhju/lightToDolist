@@ -7,7 +7,39 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <h1>Список задач</h1>
+
+  <main class="todo-app">
+
+    <h1>Список задач</h1>
+
+    <!-- Форма добавления задачи -->
+    <form id="task-form">
+      <label for="task-input">Новая задача</label>
+
+      <input
+        type="text"
+        id="task-input"
+        placeholder="Введите задачу..."
+        maxlength="120"
+        required
+      >
+
+      <button type="submit">Добавить</button>
+    </form>
+
+    <!-- Список задач -->
+    <section>
+      <h2>Мои задачи</h2>
+
+      <p id="empty-state">
+        Пока задач нет. Добавьте первую задачу.
+      </p>
+
+      <ul id="task-list"></ul>
+    </section>
+
+  </main>
+
   <script src="js/app.js"></script>
 </body>
 </html>
