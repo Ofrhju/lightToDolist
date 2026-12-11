@@ -10,7 +10,6 @@ const STORAGE_KEY = "lightTodoTasks";
 // Загружаем задачи при запуске приложения
 let tasks = loadTasks();
 
-
 // Загрузка задач из localStorage
 function loadTasks() {
   try {
@@ -30,14 +29,13 @@ function loadTasks() {
       (task) =>
         task &&
         typeof task.text === "string" &&
-        typeof task.completed === "boolean"
+        typeof task.completed === "boolean",
     );
   } catch (error) {
     console.error("Ошибка загрузки задач:", error);
     return [];
   }
 }
-
 
 // Сохранение задач в localStorage
 function saveTasks() {
@@ -48,7 +46,6 @@ function saveTasks() {
   }
 }
 
-
 // Обновление сообщения о пустом списке
 function updateEmptyState() {
   emptyState.hidden = tasks.length > 0;
@@ -58,7 +55,7 @@ function updateEmptyState() {
 function addTask(text) {
   const newTask = {
     text: text,
-    completed: false
+    completed: false,
   };
 
   tasks.push(newTask);
@@ -66,7 +63,6 @@ function addTask(text) {
   saveTasks();
   renderTasks();
 }
-
 
 // Обработка отправки формы
 taskForm.addEventListener("submit", function (event) {
@@ -85,7 +81,6 @@ taskForm.addEventListener("submit", function (event) {
   taskInput.focus();
 });
 
-
 // Отображение задач на странице
 function renderTasks() {
   taskList.replaceChildren();
@@ -100,7 +95,7 @@ function renderTasks() {
 
     taskCheckbox.setAttribute(
       "aria-label",
-      `Отметить задачу "${task.text}" как выполненную`
+      `Отметить задачу "${task.text}" как выполненную`,
     );
 
     // Текст задачи
@@ -108,19 +103,13 @@ function renderTasks() {
     taskTextElement.classList.add("task-text");
     taskTextElement.textContent = task.text;
 
-    taskTextElement.classList.toggle(
-      "completed",
-      task.completed
-    );
+    taskTextElement.classList.toggle("completed", task.completed);
 
     // Обработка выполнения
     taskCheckbox.addEventListener("change", function () {
       task.completed = taskCheckbox.checked;
 
-      taskTextElement.classList.toggle(
-        "completed",
-        task.completed
-      );
+      taskTextElement.classList.toggle("completed", task.completed);
 
       saveTasks();
     });
@@ -131,10 +120,7 @@ function renderTasks() {
     deleteButton.classList.add("delete-btn");
     deleteButton.textContent = "×";
 
-    deleteButton.setAttribute(
-      "aria-label",
-      `Удалить задачу "${task.text}"`
-    );
+    deleteButton.setAttribute("aria-label", `Удалить задачу "${task.text}"`);
 
     // Обработка удаления
     deleteButton.addEventListener("click", function () {
@@ -156,7 +142,6 @@ function renderTasks() {
 
   updateEmptyState();
 }
-
 
 // Первоначальное отображение сохранённых задач
 renderTasks();

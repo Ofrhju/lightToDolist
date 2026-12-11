@@ -1,45 +1,40 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>To-Do List</title>
-  <link rel="stylesheet" href="css/style.css">
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>To-Do List</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <main class="todo-app">
+      <h1>Список задач</h1>
 
-  <main class="todo-app">
+      <!-- Форма добавления задачи -->
+      <form id="task-form">
+        <label for="task-input">Новая задача</label>
 
-    <h1>Список задач</h1>
+        <input
+          type="text"
+          id="task-input"
+          placeholder="Введите задачу..."
+          maxlength="120"
+          required
+        />
 
-    <!-- Форма добавления задачи -->
-    <form id="task-form">
-      <label for="task-input">Новая задача</label>
+        <button type="submit">Добавить</button>
+      </form>
 
-      <input
-        type="text"
-        id="task-input"
-        placeholder="Введите задачу..."
-        maxlength="120"
-        required
-      >
+      <!-- Список задач -->
+      <section>
+        <h2>Мои задачи</h2>
 
-      <button type="submit">Добавить</button>
-    </form>
+        <p id="empty-state">Пока задач нет. Добавьте первую задачу.</p>
 
-    <!-- Список задач -->
-    <section>
-      <h2>Мои задачи</h2>
+        <ul id="task-list"></ul>
+      </section>
+    </main>
 
-      <p id="empty-state">
-        Пока задач нет. Добавьте первую задачу.
-      </p>
-
-      <ul id="task-list"></ul>
-    </section>
-
-  </main>
-
-  <script src="js/app.js"></script>
-</body>
+    <script src="js/app.js"></script>
+  </body>
 </html>

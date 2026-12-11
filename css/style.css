@@ -4,7 +4,7 @@
 }
 
 :root {
-  --primary: #d47545;        /* тёплый акцент */
+  --primary: #d47545; /* тёплый акцент */
   --primary-hover: #b85f33;
   --danger: #c93e3e;
   --text: #2d2a26;
@@ -13,7 +13,8 @@
 }
 
 /* --- Заголовки и типографика --- */
-h1, h2 {
+h1,
+h2 {
   margin: 0;
   color: var(--text);
 }
@@ -28,7 +29,7 @@ h2 {
   font-size: 18px;
   border-bottom: 1px solid #eee;
   padding-bottom: 8px;
-  margin-top: 32px; 
+  margin-top: 32px;
   margin-bottom: 24px;
 }
 
@@ -51,7 +52,9 @@ h2 {
   border: 1px solid #ddd;
   border-radius: 8px;
   outline: none;
-  transition: border-color 0.2s, box-shadow 0.2s;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
 }
 
 #task-input:focus {
@@ -68,7 +71,9 @@ button[type="submit"] {
   border-radius: 8px;
   cursor: pointer;
   font-weight: 600;
-  transition: background-color 0.2s, transform 0.1s;
+  transition:
+    background-color 0.2s,
+    transform 0.1s;
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
@@ -110,7 +115,7 @@ ul#task-list input[type="checkbox"] {
 
 /* Текст задачи: обычное и выполненное состояние */
 .task-text {
-min-width: 0;
+  min-width: 0;
   overflow-wrap: anywhere;
   font-size: 16px;
   line-height: 1.4;
@@ -133,9 +138,10 @@ min-width: 0;
   font-size: 18px;
   line-height: 1;
   padding: 4px 8px;
-  margin-left: 8px;
   opacity: 1;
-  transition: opacity 0.2s, color 0.2s;
+  transition:
+    opacity 0.2s,
+    color 0.2s;
 }
 
 .delete-btn:hover {
